@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 104" width="480" height="104" role="img" aria-label="markdown-sider lockup">
+  <defs>
+    <linearGradient id="msl-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3D8BFA"/>
+      <stop offset="1" stop-color="#0752B8"/>
+    </linearGradient>
+    <clipPath id="msl-card"><rect x="24" y="22" width="80" height="84" rx="10"/></clipPath>
+  </defs>
+
+  <g transform="translate(8, 12) scale(0.625)">
+    <rect x="2" y="2" width="124" height="124" rx="30" fill="url(#msl-bg)"/>
+    <rect x="24" y="22" width="80" height="84" rx="10" fill="#FFFFFF"/>
+    <g clip-path="url(#msl-card)">
+      <rect x="24" y="22" width="27" height="84" fill="#E4EEFF"/>
+      <rect x="50" y="22" width="1.5" height="84" fill="#CBDEFA"/>
+    </g>
+    <circle cx="34" cy="38" r="3.4" fill="#0969DA"/>
+    <rect x="41" y="36.6" width="5" height="3" rx="1.5" fill="#0969DA" opacity=".55"/>
+    <circle cx="34" cy="51" r="3" fill="#9CBDF2"/>
+    <rect x="41" y="49.7" width="6" height="2.6" rx="1.3" fill="#B6CDF2"/>
+    <circle cx="34" cy="63" r="3" fill="#9CBDF2"/>
+    <rect x="41" y="61.7" width="4.5" height="2.6" rx="1.3" fill="#B6CDF2"/>
+    <circle cx="34" cy="75" r="3" fill="#9CBDF2"/>
+    <rect x="41" y="73.7" width="6" height="2.6" rx="1.3" fill="#B6CDF2"/>
+    <rect x="59" y="34" width="34" height="7" rx="3.5" fill="#0969DA"/>
+    <rect x="59" y="50" width="36" height="4" rx="2" fill="#C3CDD9"/>
+    <rect x="59" y="60" width="29" height="4" rx="2" fill="#C3CDD9"/>
+    <rect x="59" y="70" width="36" height="4" rx="2" fill="#C3CDD9"/>
+    <rect x="59" y="80" width="22" height="4" rx="2" fill="#C3CDD9"/>
+    <rect x="59" y="91" width="36" height="7" rx="2" fill="#E7ECF2"/>
+    <rect x="61.5" y="93" width="13" height="3" rx="1.5" fill="#9AA7B4"/>
+  </g>
+
+  <text x="100" y="55" font-family="Inter, -apple-system, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="31" font-weight="700" letter-spacing="-0.8" fill="#1F2328">markdown<tspan fill="#0969DA">-sider</tspan></text>
+  <text x="101" y="78" font-family="Inter, -apple-system, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="12.5" font-weight="400" fill="#59636E">Render in place. Navigate from the side.</text>
+</svg>

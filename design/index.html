@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>markdown-sider · 品牌与架构设计稿</title>
+<style>
+  :root {
+    --fg: #1f2328;
+    --muted: #59636e;
+    --line: #e4e9f0;
+    --bg: #f6f8fa;
+    --blue: #0969da;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 48px 28px 80px; }
+  header { display: flex; align-items: center; gap: 20px; padding-bottom: 32px; border-bottom: 1px solid var(--line); }
+  header img { width: 64px; height: 64px; display: block; }
+  h1 { font-size: 30px; margin: 0; letter-spacing: -0.6px; font-weight: 700; }
+  h1 span { color: var(--blue); }
+  .tagline { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+  .meta { margin-left: auto; text-align: right; color: var(--muted); font-size: 12px; line-height: 1.8; }
+  section { margin-top: 48px; }
+  h2 { font-size: 17px; margin: 0 0 6px; font-weight: 700; }
+  h2 em { font-style: normal; color: var(--blue); font-variant-numeric: tabular-nums; margin-right: 10px; }
+  .desc { margin: 0 0 20px; color: var(--muted); font-size: 13px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .card .stage { height: 168px; border-radius: 10px; display: grid; place-items: center; margin-bottom: 14px; }
+  .stage.light { background: #f6f8fa; }
+  .stage.dark { background: #0d1117; }
+  .stage.plain { background: #fff; border: 1px solid #eef1f5; }
+  .card img { display: block; max-width: 100%; }
+  .label { font-size: 13px; font-weight: 600; }
+  .hint { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
+  .sizes { display: flex; align-items: flex-end; gap: 32px; padding: 22px 24px; flex-wrap: wrap; }
+  .sizes > div { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .sizes img { display: block; }
+  .sizes span { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .palette { display: flex; gap: 12px; flex-wrap: wrap; }
+  .swatch { width: 128px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+  .swatch i { display: block; height: 56px; }
+  .swatch div { padding: 8px 10px; font-size: 11px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; color: var(--muted); }
+  .figure { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  .figure img { display: block; width: 100%; height: auto; }
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+  code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; background: #eef1f5; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } .meta { display: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="./markdown-sider.svg" alt="markdown-sider logo" />
+    <div>
+      <h1>markdown<span>-sider</span></h1>
+      <p class="tagline">Render in place. Navigate from the side.</p>
+    </div>
+    <div class="meta">品牌与架构设计稿<br />2026-11-07 · v1</div>
+  </header>
+
+  <section>
+    <h2><em>01</em>Logo</h2>
+    <p class="desc">几何构成：蓝色圆角底 = 浏览器扩展；白色页面 = 被接管的 Markdown 文档；左侧浅蓝竖栏 = Outline / Files 侧栏，四个节点中的高亮点代表当前阅读位置。</p>
+    <div class="grid">
+      <div class="card">
+        <div class="stage light"><img src="./markdown-sider.svg" width="128" height="128" alt="主图标" /></div>
+        <div class="label">主图标</div>
+        <p class="hint">扩展图标 / favicon / 应用图标</p>
+      </div>
+      <div class="card">
+        <div class="stage dark"><img src="./markdown-sider-dark.svg" width="128" height="128" alt="暗色适配图标" /></div>
+        <div class="label">暗色适配</div>
+        <p class="hint">对应 auto / dark 主题，保留同一骨架</p>
+      </div>
+      <div class="card">
+        <div class="stage plain"><img src="./markdown-sider-lockup.svg" width="300" alt="横版组合" /></div>
+        <div class="label">横版组合</div>
+        <p class="hint">README / 商店页 / 文档页眉</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="label" style="margin-bottom:6px">尺寸校验</div>
+      <p class="hint" style="margin-bottom:8px">16px 下仍应能辨认「页面 + 左侧栏」的轮廓，因此刻意不使用文字与细描边。</p>
+      <div class="sizes">
+        <div><img src="./markdown-sider.svg" width="16" height="16" /><span>16</span></div>
+        <div><img src="./markdown-sider.svg" width="32" height="32" /><span>32</span></div>
+        <div><img src="./markdown-sider.svg" width="48" height="48" /><span>48</span></div>
+        <div><img src="./markdown-sider.svg" width="64" height="64" /><span>64</span></div>
+        <div><img src="./markdown-sider.svg" width="128" height="128" /><span>128</span></div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px">
+      <div class="label" style="margin-bottom:10px">色板</div>
+      <div class="palette">
+        <div class="swatch"><i style="background:#0969da"></i><div>#0969DA<br />主色 / 强调</div></div>
+        <div class="swatch"><i style="background:#3d8bfa"></i><div>#3D8BFA<br />渐变起点</div></div>
+        <div class="swatch"><i style="background:#0752b8"></i><div>#0752B8<br />渐变终点</div></div>
+        <div class="swatch"><i style="background:#e4eeff"></i><div>#E4EEFF<br />侧栏底色</div></div>
+        <div class="swatch"><i style="background:#0d1117"></i><div>#0D1117<br />暗色背景</div></div>
+        <div class="swatch"><i style="background:#59636e"></i><div>#59636E<br />次要文字</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><em>02</em>运行时数据流</h2>
+    <p class="desc">从浏览器打开 <code>.md</code> 文件，到渲染出带大纲 / 文件树侧栏的页面。八个阶段与当前源码一一对应。</p>
+    <div class="figure"><img src="./architecture-runtime.svg" alt="运行时数据流架构图" /></div>
+  </section>
+
+  <section>
+    <h2><em>03</em>模块与构建分层</h2>
+    <p class="desc">运行宿主、构建链、源码模块、第三方依赖、状态与样式五层视图，含两处依赖声明与实现不一致的标注。</p>
+    <div class="figure"><img src="./architecture-modules.svg" alt="模块与构建分层架构图" /></div>
+  </section>
+
+  <footer>
+    源文件：<code>markdown-sider.svg</code> · <code>markdown-sider-dark.svg</code> · <code>markdown-sider-lockup.svg</code> · <code>architecture-runtime.svg</code> · <code>architecture-modules.svg</code><br />
+    配色沿用项目内 <code>--mdr-accent: #0969da</code>（浅色）与 <code>#4493f8</code>（暗色）。原扩展图标已备份为 <code>icon-128.original.png</code>。
+  </footer>
+
+</div>
+</body>
+</html>
