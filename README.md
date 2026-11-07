@@ -33,9 +33,9 @@ pnpm zip        # 打包 zip
 
 ## 安装
 
-1. `pnpm build`
+1. `pnpm install && pnpm build` — 构建产物会同步到仓库根目录，根目录即插件根目录
 2. 打开 `chrome://extensions`，开启"开发者模式"
-3. "加载已解压的扩展程序" → 选择 `.output/chrome-mv3`
+3. "加载已解压的扩展程序" → 选择本仓库根目录
 4. 在扩展详情页打开"允许访问文件网址"，否则本地文件与目录树不可用
 
 测试样例：`../test-docs/`（demo.md 覆盖主要渲染特性；目录页测试文件树）。
@@ -43,7 +43,7 @@ pnpm zip        # 打包 zip
 ## 目录结构
 
 ```
-src/
+src/                     # 源码
   entrypoints/
     background.ts        # 安装时初始化默认设置
     content/             # 核心：渲染接管 + 侧栏
@@ -54,5 +54,8 @@ src/
       components/        # Outline / FolderTree / SidePanel
     popup/               # 工具栏弹窗（开关、主题、刷新）
   shared/defaults.ts     # 设置 schema 与默认值
+design/                  # logo 与设计稿
+manifest.json 等         # 构建产物（由 pnpm build 同步到根目录，不入库）
 ```
+
 
