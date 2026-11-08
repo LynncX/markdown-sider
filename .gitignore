@@ -1,11 +1,3 @@
 node_modules/
 .output/
 .wxt/
-# generated extension artifacts at repo root (loaded directly in Chrome)
-/manifest.json
-/background.js
-/content-scripts/
-/chunks/
-/assets/
-/popup.html
-/icon/

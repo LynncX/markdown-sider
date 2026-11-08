@@ -1,14 +1,15 @@
-// Copy build output (.output/chrome-mv3) into the repo root so the root
-// itself is a loadable unpacked extension. Source dirs (src/, design/, ...)
-// never collide with artifact names, so a plain overwrite sync is safe.
+// Patch the build output (.output/chrome-mv3) in place so Chrome can load it
+// directly as an unpacked extension. The repo root is NOT a loadable
+// extension dir — it contains node_modules, which makes Chrome's unpacked
+// integrity scan crawl 150k+ files on every startup (catastrophic on NTFS).
 //
 // Chrome rejects content scripts whose files contain raw C0 control bytes
 // ("isn't UTF-8 encoded" error). The minifier can emit raw \u0001 inside
-// string literals, so we rewrite those bytes to \uXXXX escapes in the build
-// output BEFORE copying. Control bytes never occur inside multi-byte UTF-8
-// sequences, which makes byte-level replacement safe, and outside string
-// literals they would be syntax errors anyway.
-import { cpSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+// string literals, so we rewrite those bytes to \uXXXX escapes. Control
+// bytes never occur inside multi-byte UTF-8 sequences, which makes
+// byte-level replacement safe, and outside string literals they would be
+// syntax errors anyway.
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const src = '.output/chrome-mv3'
@@ -40,7 +41,4 @@ for (const entry of readdirSync(src, { withFileTypes: true })) {
   else if (!entry.isSymbolicLink() && /\.(js|mjs|css|html|json)$/.test(entry.name)) patchFile(p)
 }
 
-for (const name of readdirSync(src)) {
-  cpSync(join(src, name), name, { recursive: true })
-}
-console.log('synced build output to repo root' + (fixed ? ` (${fixed} files patched)` : ''))
+console.log('patched .output/chrome-mv3' + (fixed ? ` (${fixed} files escaped)` : ' (no control chars found)'))

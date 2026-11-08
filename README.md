@@ -33,9 +33,9 @@ pnpm zip        # 打包 zip
 
 ## 安装
 
-1. `pnpm install && pnpm build` — 构建产物会同步到仓库根目录，根目录即插件根目录
+1. `pnpm install && pnpm build` — 构建产物在 `.output/chrome-mv3`（勿直接加载仓库根目录：其中的 node_modules 会让 Chrome 启动时全量扫描，导致严重卡顿）
 2. 打开 `chrome://extensions`，开启"开发者模式"
-3. "加载已解压的扩展程序" → 选择本仓库根目录
+3. "加载已解压的扩展程序" → 选择 `.output/chrome-mv3` 目录（文件选择器中可直接输入路径）
 4. 在扩展详情页打开"允许访问文件网址"，否则本地文件与目录树不可用
 
 测试样例：`../test-docs/`（demo.md 覆盖主要渲染特性；目录页测试文件树）。

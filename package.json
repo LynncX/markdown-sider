@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "dev": "wxt",
-    "build": "wxt build && node scripts/sync-root.mjs",
+    "build": "wxt build && node scripts/patch-output.mjs",
     "zip": "wxt zip",
     "compile": "tsc --noEmit",
     "test": "tsx scripts/smoke-render.ts"
