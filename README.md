@@ -54,8 +54,8 @@ src/                     # 源码
       components/        # Outline / FolderTree / SidePanel
     popup/               # 工具栏弹窗（开关、主题、刷新）
   shared/defaults.ts     # 设置 schema 与默认值
+scripts/patch-output.mjs # 构建后处理：转义控制字节，否则 Chrome 拒绝加载
 design/                  # logo 与设计稿
-manifest.json 等         # 构建产物（由 pnpm build 同步到根目录，不入库）
+.output/chrome-mv3/      # 构建产物（即"加载已解压的扩展程序"目录，不入库）
 ```
-
 
