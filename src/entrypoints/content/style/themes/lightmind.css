@@ -1,0 +1,151 @@
+/* LightMind theme — ported from LightMindTheme 0.1.4 (Typora) by SunMoonTrain (MIT).
+   Forest-stationery palette; typography re-scoped from #write to .mdr-content. */
+
+html[data-mdr-style='lightmind'] {
+  --mdr-fg: #2c3a32;
+  --mdr-bg: #faf7ef;
+  --mdr-muted: #6b7a6f;
+  --mdr-border: rgba(74, 124, 89, 0.25);
+  --mdr-code-bg: #e7eee5;
+  --mdr-pre-bg: #1e2330;
+  --mdr-accent: #4a7c59;
+  --mdr-quote: #2c3a32;
+  --mdr-quote-bg: #ecefe6;
+  --mdr-heading: #1f2a23;
+  --mdr-accent-deep: #2f5a40;
+  --mdr-pre-fg: #c8cfd9;
+}
+html[data-mdr-style='lightmind'][data-mdr-theme='dark'] {
+  --mdr-fg: #d4dccf;
+  --mdr-bg: #1d2622;
+  --mdr-muted: #9ba89e;
+  --mdr-border: rgba(127, 190, 146, 0.22);
+  --mdr-code-bg: #25342c;
+  --mdr-pre-bg: #161d1a;
+  --mdr-accent: #7fbe92;
+  --mdr-quote: #d4dccf;
+  --mdr-quote-bg: #1d2722;
+  --mdr-heading: #e8ede1;
+  --mdr-accent-deep: #a8d4b6;
+  --mdr-pre-fg: #c8cfd9;
+}
+
+html[data-mdr-style='lightmind'] .mdr-content {
+  font-size: 1rem;
+  line-height: 1.75;
+}
+html[data-mdr-style='lightmind'] .mdr-content :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--mdr-heading);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.005em;
+}
+html[data-mdr-style='lightmind'] .mdr-content h1 {
+  font-size: 1.85em;
+  border-bottom: 2px solid var(--mdr-accent);
+  padding-bottom: 0.35em;
+  margin-top: 0.6em;
+}
+html[data-mdr-style='lightmind'] .mdr-content h2 {
+  font-size: 1.5em;
+  color: var(--mdr-accent-deep);
+  border-bottom: 1px solid var(--mdr-border);
+  padding-bottom: 0.3em;
+}
+html[data-mdr-style='lightmind'] .mdr-content h3 {
+  font-size: 1.25em;
+  color: var(--mdr-accent-deep);
+}
+html[data-mdr-style='lightmind'] .mdr-content h3::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 0.95em;
+  background: var(--mdr-accent);
+  border-radius: 2px;
+  margin-right: 0.55em;
+  vertical-align: -0.08em;
+}
+html[data-mdr-style='lightmind'] .mdr-content h4 {
+  font-size: 1.1em;
+  color: var(--mdr-accent-deep);
+}
+
+html[data-mdr-style='lightmind'] .mdr-content blockquote {
+  background: var(--mdr-quote-bg);
+  color: var(--mdr-quote);
+  border: 1px solid rgba(74, 124, 89, 0.18);
+  border-left: 4px solid var(--mdr-accent);
+  border-radius: 8px;
+  padding: 14px 20px;
+  box-shadow: 0 1px 2px rgba(44, 58, 50, 0.06);
+  font-style: normal;
+}
+html[data-mdr-style='lightmind'] .mdr-content blockquote blockquote {
+  border-color: rgba(143, 179, 155, 0.35);
+  border-left-color: rgba(143, 179, 155, 0.6);
+  background: transparent;
+}
+
+html[data-mdr-style='lightmind'] .mdr-content table {
+  border-collapse: separate;
+  border-spacing: 0;
+  background: transparent;
+  border: 2px solid var(--mdr-accent-deep);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(44, 58, 50, 0.06);
+  font-size: 0.95em;
+}
+html[data-mdr-style='lightmind'] .mdr-content thead {
+  background: var(--mdr-accent);
+  color: #faf7ef;
+}
+html[data-mdr-style='lightmind'] .mdr-content th {
+  border-right: 1px solid rgba(255, 255, 255, 0.3);
+  border-bottom: none;
+}
+html[data-mdr-style='lightmind'] .mdr-content td {
+  border-top: 1px solid rgba(74, 124, 89, 0.38);
+  border-right: 1px solid rgba(74, 124, 89, 0.3);
+}
+html[data-mdr-style='lightmind'] .mdr-content tr > :last-child {
+  border-right: none;
+}
+html[data-mdr-style='lightmind'] .mdr-content tbody tr:nth-child(even) {
+  background-color: rgba(143, 179, 155, 0.12);
+}
+html[data-mdr-style='lightmind'][data-mdr-theme='dark'] .mdr-content tbody tr:nth-child(even) {
+  background-color: rgba(127, 190, 146, 0.08);
+}
+
+/* code: signature dark-navy fenced blocks in both modes */
+html[data-mdr-style='lightmind'] .mdr-content pre.mdr-code-block {
+  background: var(--mdr-pre-bg);
+  border: none;
+  border-radius: 8px;
+  color: var(--mdr-pre-fg);
+}
+html[data-mdr-style='lightmind'] .mdr-content :not(pre) > code {
+  background: var(--mdr-code-bg);
+  border-radius: 4px;
+  padding: 0.15em 0.4em;
+  color: var(--mdr-accent-deep);
+}
+
+html[data-mdr-style='lightmind'] .mdr-content a {
+  color: var(--mdr-accent);
+}
+html[data-mdr-style='lightmind'] .mdr-content a:hover {
+  color: var(--mdr-accent-deep);
+}
+html[data-mdr-style='lightmind'] .mdr-content hr {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--mdr-border), transparent);
+}
+
+/* fenced code keeps a dark canvas: force dark-mode hljs palette in light mode too */
+html[data-mdr-style='lightmind'] .mdr-content pre.mdr-code-block code.hljs {
+  color: var(--mdr-pre-fg);
+}

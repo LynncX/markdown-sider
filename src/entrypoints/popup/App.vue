@@ -36,6 +36,16 @@ async function save(patch: Partial<Preferences>) {
       </select>
     </label>
     <label class="flex items-center justify-between">
+      <span>Style</span>
+      <select :value="prefs.pageStyle" @change="save({ pageStyle: ($event.target as HTMLSelectElement).value })">
+        <option value="default">Default</option>
+        <option value="github">GitHub</option>
+        <option value="lightmind">LightMind</option>
+        <option value="bloom-ink">Bloom Ink</option>
+        <option value="maple">Maple</option>
+      </select>
+    </label>
+    <label class="flex items-center justify-between">
       <span>Auto refresh</span>
       <input
         :checked="prefs.refresh" type="checkbox"

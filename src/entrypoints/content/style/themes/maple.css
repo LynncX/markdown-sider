@@ -1,0 +1,123 @@
+/* Maple theme — ported from Maple Theme v1.5.17 for Obsidian (reading view).
+   Light: warm paper + camel accent (hue 35). Dark: cool night + blue accent (hue 207). */
+
+html[data-mdr-style='maple'] {
+  --mdr-fg: #1e1e1e;
+  --mdr-bg: #faf7f2;
+  --mdr-muted: #807a72;
+  --mdr-border: #ddd3c4;
+  --mdr-code-bg: #f3efe8;
+  --mdr-pre-bg: #f3efe8;
+  --mdr-accent: #a79376;
+  --mdr-quote: #6e675e;
+  --mdr-inline-code: #bd5151;
+  --mdr-accent-hover: #7d6d54;
+}
+html[data-mdr-style='maple'][data-mdr-theme='dark'] {
+  --mdr-fg: #c9d4db;
+  --mdr-bg: #1a1d1f;
+  --mdr-muted: #8b98a3;
+  --mdr-border: #4d565c;
+  --mdr-code-bg: #1d2225;
+  --mdr-pre-bg: #1d2225;
+  --mdr-accent: #6788a2;
+  --mdr-quote: #b0bcc4;
+  --mdr-inline-code: #d18989;
+  --mdr-accent-hover: #8fb3cd;
+}
+
+html[data-mdr-style='maple'] .mdr-content {
+  line-height: 1.8;
+}
+
+/* headings: neutral color, medium weights (Maple defaults) */
+html[data-mdr-style='maple'] .mdr-content :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--mdr-fg);
+  font-weight: 600;
+  line-height: 1.4;
+}
+html[data-mdr-style='maple'] .mdr-content h1 { font-size: 1.8em; }
+html[data-mdr-style='maple'] .mdr-content h2 { font-size: 1.5em; font-weight: 550; }
+html[data-mdr-style='maple'] .mdr-content h3 { font-size: 1.34em; }
+html[data-mdr-style='maple'] .mdr-content h4 { font-size: 1.2em; font-weight: 550; }
+html[data-mdr-style='maple'] .mdr-content h5 { font-size: 1.2em; font-weight: 550; }
+html[data-mdr-style='maple'] .mdr-content h6 { font-size: 1.1em; font-weight: 500; }
+
+html[data-mdr-style='maple'] .mdr-content a {
+  color: var(--mdr-accent);
+  text-underline-offset: 3px;
+}
+html[data-mdr-style='maple'] .mdr-content a:hover { color: var(--mdr-accent-hover); }
+
+/* inline code: maple's signature soft red */
+html[data-mdr-style='maple'] .mdr-content :not(pre) > code {
+  background: var(--mdr-code-bg);
+  color: var(--mdr-inline-code);
+  border-radius: 4px;
+  padding: 0.12em 0.35em;
+}
+
+/* fenced code: tinted panel, warm accent border on hover */
+html[data-mdr-style='maple'] .mdr-content pre.mdr-code-block {
+  background: var(--mdr-pre-bg);
+  border: 1px solid var(--mdr-border);
+  border-radius: 6px;
+  line-height: 1.6;
+  transition: border-color 0.15s;
+}
+html[data-mdr-style='maple'] .mdr-content pre.mdr-code-block:hover {
+  border-color: var(--mdr-accent);
+}
+html[data-mdr-style='maple'] .mdr-content pre.mdr-code-block code {
+  color: var(--mdr-muted);
+}
+
+/* blockquote: borderless tinted card with inner accent bar */
+html[data-mdr-style='maple'] .mdr-content blockquote {
+  position: relative;
+  border: none;
+  border-radius: 6px;
+  background: var(--mdr-code-bg);
+  color: var(--mdr-quote);
+  padding: 0.55em 1em 0.55em 1.15em;
+  overflow: hidden;
+}
+html[data-mdr-style='maple'] .mdr-content blockquote::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  bottom: 4px;
+  width: 3px;
+  border-radius: 4px;
+  background: var(--mdr-accent);
+  opacity: 0.55;
+}
+
+/* task checkboxes take the accent */
+html[data-mdr-style='maple'] .mdr-content input[type='checkbox'] {
+  accent-color: var(--mdr-accent);
+}
+
+html[data-mdr-style='maple'] .mdr-content table {
+  border: 1px solid var(--mdr-border);
+  border-radius: 6px;
+}
+html[data-mdr-style='maple'] .mdr-content th {
+  background: var(--mdr-code-bg);
+  font-weight: 600;
+}
+
+html[data-mdr-style='maple'] .mdr-content hr {
+  border: 0;
+  height: 1px;
+  background: var(--mdr-border);
+}
+
+/* highlight takes the theme hue instead of yellow */
+html[data-mdr-style='maple'] .mdr-content mark {
+  background: color-mix(in srgb, var(--mdr-accent) 22%, transparent);
+  color: inherit;
+  padding: 0.05em 0.15em;
+  border-radius: 3px;
+}

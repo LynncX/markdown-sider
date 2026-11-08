@@ -1,0 +1,117 @@
+/* Bloom Ink theme — ported from Bloom (Typora) bloom-ink / bloom-ink-dark.
+   Morandi ink palette: rice paper & cinnabar seal; typography re-scoped to .mdr-content. */
+
+html[data-mdr-style='bloom-ink'] {
+  --mdr-fg: #1a1813;
+  --mdr-bg: #f7f5f1;
+  --mdr-muted: rgba(26, 24, 19, 0.55);
+  --mdr-border: rgba(26, 24, 19, 0.12);
+  --mdr-code-bg: #f0eeea;
+  --mdr-pre-bg: #f0eeea;
+  --mdr-accent: #a74639;
+  --mdr-quote: #504d47;
+  --mdr-accent-rgb: 167, 70, 57;
+  --mdr-text-rgb: 26, 24, 19;
+}
+html[data-mdr-style='bloom-ink'][data-mdr-theme='dark'] {
+  --mdr-fg: #efeeeb;
+  --mdr-bg: #131416;
+  --mdr-muted: rgba(239, 238, 235, 0.7);
+  --mdr-border: rgba(239, 238, 235, 0.14);
+  --mdr-code-bg: #232427;
+  --mdr-pre-bg: #232427;
+  --mdr-accent: #da8375;
+  --mdr-quote: rgba(239, 238, 235, 0.8);
+  --mdr-accent-rgb: 218, 131, 117;
+  --mdr-text-rgb: 239, 238, 235;
+}
+
+/* headings: generous scale + fading accent underline (signature Bloom look) */
+html[data-mdr-style='bloom-ink'] .mdr-content :is(h1, h2, h3, h4) {
+  position: relative;
+  padding-bottom: 0.28em;
+}
+html[data-mdr-style='bloom-ink'] .mdr-content h1 {
+  font-size: 2.25em;
+  border-bottom: 1px solid rgba(var(--mdr-accent-rgb), 0.3);
+}
+html[data-mdr-style='bloom-ink'] .mdr-content h2 {
+  font-size: 1.68em;
+  border-bottom: 1px solid rgba(var(--mdr-accent-rgb), 0.22);
+  color: rgba(var(--mdr-text-rgb), 0.9);
+}
+html[data-mdr-style='bloom-ink'] .mdr-content h3 {
+  font-size: 1.32em;
+  color: rgba(var(--mdr-text-rgb), 0.86);
+}
+html[data-mdr-style='bloom-ink'] .mdr-content h4 {
+  font-size: 1.15em;
+  color: rgba(var(--mdr-text-rgb), 0.8);
+}
+html[data-mdr-style='bloom-ink'] .mdr-content h1::after,
+html[data-mdr-style='bloom-ink'] .mdr-content h2::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -0.5em;
+  width: 76px;
+  height: 3px;
+  background: linear-gradient(90deg, rgba(var(--mdr-accent-rgb), 0.45), transparent);
+  border-radius: 999px;
+}
+html[data-mdr-style='bloom-ink'] .mdr-content h3::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -0.38em;
+  width: 44px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(var(--mdr-accent-rgb), 0.32), transparent);
+  border-radius: 999px;
+}
+
+html[data-mdr-style='bloom-ink'] .mdr-content hr {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--mdr-border), transparent);
+  margin: 3rem 0;
+}
+
+/* blockquote: accent-tinted card */
+html[data-mdr-style='bloom-ink'] .mdr-content blockquote {
+  margin: 2rem 0;
+  padding: 0.9em 1.4em;
+  background: rgba(var(--mdr-accent-rgb), 0.08);
+  border: none;
+  border-left: 4px solid var(--mdr-accent);
+  border-radius: 14px;
+  color: var(--mdr-fg);
+  box-shadow: 0 2px 8px rgba(var(--mdr-accent-rgb), 0.08);
+}
+html[data-mdr-style='bloom-ink'] .mdr-content blockquote p:first-child {
+  margin-top: 0;
+}
+html[data-mdr-style='bloom-ink'] .mdr-content blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+html[data-mdr-style='bloom-ink'] .mdr-content table {
+  border: 1px solid var(--mdr-border);
+  border-radius: 8px;
+}
+html[data-mdr-style='bloom-ink'] .mdr-content th {
+  background: var(--mdr-code-bg);
+}
+
+html[data-mdr-style='bloom-ink'] .mdr-content a {
+  color: var(--mdr-accent);
+}
+html[data-mdr-style='bloom-ink'] .mdr-content :not(pre) > code {
+  background: var(--mdr-code-bg);
+  color: var(--mdr-accent);
+}
+
+/* subtle rice-paper selection */
+html[data-mdr-style='bloom-ink'] #mdr-root ::selection {
+  background: rgba(var(--mdr-accent-rgb), 0.2);
+}
