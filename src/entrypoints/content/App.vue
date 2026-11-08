@@ -14,11 +14,14 @@ let lastSrc = props.rawText
 const bodyHtml = ref('')
 const headings = ref<{ level: number; text: string; slug: string }[]>([])
 const sideCollapsed = ref(props.prefs.sideCollapsed)
+const sideWidth = ref(props.prefs.sideWidth)
 const view = ref<'folder' | 'outline'>('outline')
 
-const themeCtl = setupTheme(() => props.prefs)
+setupTheme(() => props.prefs)
 
+const sideW = computed(() => (sideCollapsed.value ? '0px' : `${sideWidth.value}px`))
 const centered = computed(() => props.prefs.centered)
+const kind = computed(() => props.kind)
 
 async function doRender(src: string) {
   const res = render(src)
@@ -33,8 +36,6 @@ function resolveHeadingAnchors() {
     if (!el.id) el.id = encodeURIComponent(el.textContent?.trim().toLowerCase().replace(/\s+/g, '-') ?? '')
   })
 }
-
-const kind = computed(() => props.kind)
 
 onMounted(async () => {
   if (kind.value === 'file') {
@@ -66,15 +67,22 @@ onUnmounted(() => stopRefresh())
 </script>
 
 <template>
-  <div class="mdr-root" :class="{ 'mdr-centered': centered }">
-    <div class="mdr-toolbar">
-      <button class="mdr-btn" title="Toggle sidebar (Alt+Shift+B)" @click="sideCollapsed = !sideCollapsed">☰</button>
-      <button class="mdr-btn" title="Toggle theme (Alt+Shift+T)" @click="themeCtl.cycleTheme()">◐</button>
-    </div>
+  <div class="mdr-root" :class="{ 'mdr-centered': centered }" :style="{ '--side-w': sideW }">
     <main v-if="kind === 'file'" class="mdr-body">
       <article class="mdr-content" v-html="bodyHtml" />
     </main>
     <main v-else class="mdr-body" />
-    <SidePanel v-if="!sideCollapsed" v-model:collapsed="sideCollapsed" v-model:view="view" :headings="headings" />
+    <SidePanel
+      v-if="!sideCollapsed"
+      v-model:collapsed="sideCollapsed"
+      v-model:view="view"
+      v-model:width="sideWidth"
+      :headings="headings"
+    />
+    <button v-else class="mdr-side-expand" title="打开侧栏" @click="sideCollapsed = false">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+    </button>
   </div>
 </template>

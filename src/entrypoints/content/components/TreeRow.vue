@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { fetchDir } from '../lib/dirlist'
+import { fetchDir, DirListError } from '../lib/dirlist'
 import { filterMarkdown, isMarkdownFile, type TreeNode } from '../lib/types'
 
 defineOptions({ name: 'TreeRow' })
@@ -8,7 +8,14 @@ const props = defineProps<{ node: TreeNode }>()
 async function toggle(node: TreeNode) {
   if (!node.isDir) return
   node.expanded = !node.expanded
-  if (node.expanded && !node.children) node.children = filterMarkdown(await fetchDir(nodeDirUrl(node.path)))
+  if (node.expanded && !node.children) {
+    try {
+      node.children = filterMarkdown(await fetchDir(nodeDirUrl(node.path)))
+    } catch (e) {
+      if (e instanceof DirListError) node.children = []
+      else throw e
+    }
+  }
 }
 function open(node: TreeNode) {
   if (!node.isDir) location.href = node.path

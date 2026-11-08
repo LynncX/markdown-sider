@@ -2,10 +2,14 @@ import { createApp } from 'vue'
 import type { Preferences } from '~/shared/defaults'
 import App from './App.vue'
 import { createRenderer } from './lib/md'
+import { setCurrentDirHtml } from './lib/dirlist'
 
 export function setupPage(kind: 'file' | 'folder', prefs: Preferences) {
   const rawText = kind === 'file' ? getRawText() : ''
   if (kind === 'file' && !rawText) return
+
+  // capture before the original document is cleared
+  if (kind === 'folder') setCurrentDirHtml(document.body?.innerHTML ?? '')
 
   prepDocument(kind)
 

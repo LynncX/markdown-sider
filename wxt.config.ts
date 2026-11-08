@@ -23,6 +23,9 @@ export default defineConfig({
       },
     },
     permissions: ['storage'],
+    // required to fetch file:// URLs (directory listing); the user must also
+    // enable "Allow access to file URLs" on the extension details page
+    host_permissions: ['file:///*'],
     web_accessible_resources: [
       { matches: ['<all_urls>'], resources: ['icon/*', 'fonts/*'] },
     ],

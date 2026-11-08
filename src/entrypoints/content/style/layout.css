@@ -1,33 +1,25 @@
-/* App shell: root, toolbar, sidebar */
+/* App shell: root, sidebar, expand button */
 
 #mdr-root {
   font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, 'Noto Sans SC', sans-serif;
 }
 
-.mdr-toolbar {
-  position: fixed;
-  top: 12px;
-  left: 12px;
-  z-index: 9999;
-  display: flex;
-  gap: 6px;
-  opacity: 0;
-  transition: opacity 0.2s;
+.mdr-body {
+  margin: 0 auto;
+  padding: 2rem 1.5rem 6rem;
+  max-width: 62rem;
+  /* side-by-side: shift content right of the sidebar */
+  margin-left: max(var(--side-w, 0px), calc((100% - 62rem) / 2));
 }
-#mdr-root:hover .mdr-toolbar { opacity: 1; }
-.mdr-btn {
-  width: 32px;
-  height: 32px;
-  border: 1px solid var(--mdr-border);
-  border-radius: 6px;
-  background: var(--mdr-bg);
-  color: var(--mdr-fg);
-  font-size: 15px;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
+#mdr-root.mdr-centered .mdr-body {
+  margin-left: max(var(--side-w, 0px), calc((100% - 46rem) / 2));
+  margin-right: auto;
+  max-width: none;
 }
-.mdr-btn:hover { background: var(--mdr-code-bg); }
+#mdr-root.mdr-centered .mdr-content {
+  max-width: 46rem;
+  margin: 0 auto;
+}
 
 .mdr-side {
   position: fixed;
@@ -40,35 +32,88 @@
   flex-direction: column;
   background: var(--mdr-bg);
   border-right: 1px solid var(--mdr-border);
+  box-shadow: 4px 0 16px rgb(0 0 0 / 4%);
 }
 
 .mdr-side__tabs {
   display: flex;
+  align-items: center;
   border-bottom: 1px solid var(--mdr-border);
-  padding: 6px 8px 0;
-  gap: 4px;
+  padding: 8px 10px;
+  gap: 6px;
 }
-.mdr-side__tabs button {
+.mdr-side__tabs > button:not(.mdr-side__collapse) {
   flex: 1;
   border: none;
   background: none;
   color: var(--mdr-muted);
   font-size: 13px;
+  font-weight: 500;
   padding: 6px 0;
   cursor: pointer;
-  border-bottom: 2px solid transparent;
+  border-radius: 6px;
+  transition: color 0.15s, background 0.15s;
 }
-.mdr-side__tabs button.active {
+.mdr-side__tabs > button:not(.mdr-side__collapse):hover {
+  color: var(--mdr-fg);
+  background: var(--mdr-code-bg);
+}
+.mdr-side__tabs > button.active {
   color: var(--mdr-fg);
   font-weight: 600;
-  border-bottom-color: var(--mdr-accent);
+  background: var(--mdr-code-bg);
+  box-shadow: inset 0 -2px 0 var(--mdr-accent);
+}
+
+.mdr-side__collapse {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--mdr-muted);
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+}
+.mdr-side__collapse:hover {
+  color: var(--mdr-fg);
+  background: var(--mdr-code-bg);
+}
+
+/* Floating button to re-open a collapsed sidebar; revealed on hover */
+.mdr-side-expand {
+  position: fixed;
+  top: 10px;
+  left: 8px;
+  z-index: 9998;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--mdr-border);
+  border-radius: 8px;
+  background: var(--mdr-bg);
+  color: var(--mdr-muted);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s, color 0.15s, background 0.15s;
+}
+#mdr-root:hover .mdr-side-expand,
+.mdr-side-expand:focus-visible {
+  opacity: 1;
+}
+.mdr-side-expand:hover {
+  color: var(--mdr-fg);
+  background: var(--mdr-code-bg);
 }
 
 .mdr-side__content {
   flex: 1;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 8px 4px;
+  padding: 8px 6px;
   font-size: 13px;
 }
 .mdr-side__content ul { list-style: none; margin: 0; padding: 0; }
@@ -110,6 +155,12 @@
 .mdr-folder-tree .caret.placeholder { visibility: hidden; }
 .mdr-folder-tree .sub { padding-left: 1em; }
 .mdr-folder-tree .mdr-tree-empty { padding: 2px 8px 2px 1.8em; color: var(--mdr-muted); font-size: 12px; }
+.mdr-folder-tree .mdr-tree-error {
+  padding: 8px 10px;
+  color: var(--mdr-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
 
 .mdr-side__splitter {
   position: absolute;
@@ -123,6 +174,6 @@
 .mdr-side__splitter:hover { background: color-mix(in srgb, var(--mdr-accent) 35%, transparent); }
 
 @media print {
-  .mdr-toolbar, .mdr-side { display: none !important; }
-  .mdr-body { max-width: none; padding: 0; }
+  .mdr-side, .mdr-side-expand { display: none !important; }
+  .mdr-body { max-width: none; padding: 0; margin: 0 !important; }
 }

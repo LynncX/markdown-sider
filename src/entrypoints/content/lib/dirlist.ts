@@ -21,17 +21,69 @@ export function parseDirListing(html: string): DirEntry[] {
   return entries.sort((a, b) => (Number(b.isDir) - Number(a.isDir)) || a.name.localeCompare(b.name))
 }
 
+export class DirListError extends Error {}
+
+// The directory page's listing HTML must be captured before the original
+// document is cleared during setup; fetchDir parses it instead of fetching.
+let currentDirHtml = ''
+export function setCurrentDirHtml(html: string) {
+  currentDirHtml = html
+}
+
+/**
+ * Get the entries of a file:// directory.
+ * On the directory page itself the listing HTML is already in the DOM —
+ * parse the captured HTML (fetching a file:// URL may be blocked). Otherwise
+ * fetch the directory page and parse the response.
+ */
 export async function fetchDir(url: string): Promise<TreeNode[]> {
+  let html: string
+  let source: string
+  if (isCurrentDirUrl(url)) {
+    html = currentDirHtml
+    source = 'dom'
+  } else {
+    html = (await fetchDirHtml(url)) ?? ''
+    source = 'fetch'
+    if (!html) throw new DirListError(`读取失败（fetch 返回空）`)
+  }
+  const entries = parseDirListing(html)
+  if (!entries.length) {
+    // surface what we actually got so failures are diagnosable
+    throw new DirListError(
+      `解析到 0 行（source=${source}, len=${html.length}, addRow出现=${(html.match(/addRow/g) ?? []).length}次）`,
+    )
+  }
+  return entries.map((e) => ({
+    ...e,
+    path: resolveUrl(url, e.url),
+    expanded: false,
+  }))
+}
+
+function isCurrentDirUrl(url: string): boolean {
+  const here = location.href
+  return here === url || here === url.replace(/\/$/, '')
+}
+
+/**
+ * Read a directory page's HTML. Try the background service worker first
+ * (extension origin, honors the "allow access to file URLs" toggle); fall
+ * back to a direct fetch for http(s) directories.
+ */
+async function fetchDirHtml(url: string): Promise<string | null> {
+  if (url.startsWith('file:')) {
+    const text = await browser.runtime.sendMessage({ type: 'fetch-dir', url }).catch(() => null)
+    if (typeof text === 'string' && text) return text
+    return null
+  }
   try {
     const res = await fetch(url, { cache: 'no-store' })
-    const html = await res.text()
-    return parseDirListing(html).map((e) => ({
-      ...e,
-      path: resolveUrl(url, e.url),
-      expanded: false,
-    }))
-  } catch {
-    return []
+    if (!res.ok) return null
+    return await res.text()
+  } catch (e) {
+    console.warn('[markdown-sider] cannot read directory', url, e)
+    return null
   }
 }
 
