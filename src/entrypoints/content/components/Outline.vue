@@ -1,9 +1,18 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 
-const props = defineProps<{ headings: { level: number; text: string; slug: string }[] }>()
+const props = defineProps<{
+  headings: { level: number; text: string; slug: string }[]
+  filter?: string
+}>()
 
 const activeSlug = ref('')
+
+const visible = computed(() => {
+  const q = props.filter?.trim().toLowerCase()
+  if (!q) return props.headings
+  return props.headings.filter((h) => h.text.toLowerCase().includes(q))
+})
 
 function jump(slug: string) {
   document.getElementById(slug)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -27,9 +36,10 @@ onUnmounted(() => observer?.disconnect())
 
 <template>
   <nav class="mdr-outline">
-    <ul>
+    <div v-if="!visible.length" class="mdr-tree-error">{{ props.filter ? '无匹配标题' : '（无标题）' }}</div>
+    <ul v-else>
       <li
-        v-for="h in props.headings"
+        v-for="h in visible"
         :key="h.slug + h.level"
         :class="['leaf', `level-${h.level}`, { active: activeSlug === h.slug }]"
         :style="{ paddingLeft: `${(h.level - 1) * 14}px` }"

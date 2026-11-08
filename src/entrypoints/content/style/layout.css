@@ -1,7 +1,16 @@
 /* App shell: root, sidebar, expand button */
 
+@font-face {
+  font-family: 'Inter';
+  src: url('../fonts/inter.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 #mdr-root {
-  font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, 'Noto Sans SC', sans-serif;
+  font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, 'Noto Sans SC', 'Noto Sans CJK SC', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 .mdr-body {
@@ -40,36 +49,48 @@
   align-items: center;
   border-bottom: 1px solid var(--mdr-border);
   padding: 8px 10px;
-  gap: 6px;
-}
-.mdr-side__tabs > button:not(.mdr-side__collapse) {
-  flex: 1;
-  border: none;
-  background: none;
-  color: var(--mdr-muted);
-  font-size: 13px;
-  font-weight: 500;
-  padding: 6px 0;
-  cursor: pointer;
-  border-radius: 6px;
-  transition: color 0.15s, background 0.15s;
-}
-.mdr-side__tabs > button:not(.mdr-side__collapse):hover {
-  color: var(--mdr-fg);
-  background: var(--mdr-code-bg);
-}
-.mdr-side__tabs > button.active {
-  color: var(--mdr-fg);
-  font-weight: 600;
-  background: var(--mdr-code-bg);
-  box-shadow: inset 0 -2px 0 var(--mdr-accent);
+  gap: 8px;
 }
 
-.mdr-side__collapse {
+/* segmented control */
+.mdr-side__seg {
+  flex: 1;
+  display: flex;
+  gap: 2px;
+  background: var(--mdr-code-bg);
+  border-radius: 8px;
+  padding: 3px;
+}
+.mdr-side__seg button {
+  flex: 1;
+  height: 28px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--mdr-muted);
   display: grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.mdr-side__seg button:hover {
+  color: var(--mdr-fg);
+}
+.mdr-side__seg button.active {
+  background: var(--mdr-accent);
+  color: #fff;
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--mdr-accent) 40%, transparent);
+}
+
+.mdr-side__tools {
+  display: flex;
+  gap: 2px;
+}
+.mdr-icon-btn {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
   border: none;
   border-radius: 6px;
   background: none;
@@ -77,9 +98,36 @@
   cursor: pointer;
   transition: color 0.15s, background 0.15s;
 }
-.mdr-side__collapse:hover {
+.mdr-icon-btn:hover {
   color: var(--mdr-fg);
   background: var(--mdr-code-bg);
+}
+.mdr-icon-btn.active {
+  color: var(--mdr-accent);
+}
+
+.mdr-side__search {
+  padding: 8px 10px 0;
+}
+.mdr-side__search input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--mdr-border);
+  border-radius: 8px;
+  background: var(--mdr-code-bg);
+  color: var(--mdr-fg);
+  font-size: 13px;
+  font-family: inherit;
+  padding: 6px 10px;
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+.mdr-side__search input:focus {
+  border-color: var(--mdr-accent);
+  background: var(--mdr-bg);
+}
+.mdr-side__search input::placeholder {
+  color: var(--mdr-muted);
 }
 
 /* Floating button to re-open a collapsed sidebar; revealed on hover */
@@ -133,28 +181,43 @@
 
 .mdr-folder-tree .mdr-tree-row {
   display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 3px 8px;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 5px 8px;
   cursor: pointer;
   color: var(--mdr-muted);
-  border-radius: 4px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  border-radius: 6px;
+  line-height: 1.45;
 }
 .mdr-folder-tree .mdr-tree-row:hover { color: var(--mdr-fg); background: var(--mdr-code-bg); }
 .mdr-folder-tree .mdr-tree-row.file { color: var(--mdr-fg); }
-.mdr-folder-tree .caret {
-  display: inline-block;
-  width: 1em;
-  transition: transform 0.15s;
+.mdr-tree-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+.mdr-tree-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 18px;
   color: var(--mdr-muted);
 }
-.mdr-folder-tree .caret.open { transform: rotate(90deg); }
-.mdr-folder-tree .caret.placeholder { visibility: hidden; }
-.mdr-folder-tree .sub { padding-left: 1em; }
-.mdr-folder-tree .mdr-tree-empty { padding: 2px 8px 2px 1.8em; color: var(--mdr-muted); font-size: 12px; }
+.mdr-folder-tree .mdr-tree-row:hover .mdr-tree-icon { color: var(--mdr-fg); }
+.mdr-tree-caret {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 12px;
+  height: 18px;
+  color: var(--mdr-muted);
+  transition: transform 0.15s;
+}
+.mdr-tree-caret.open { transform: rotate(90deg); }
+.mdr-folder-tree .sub { padding-left: 14px; }
+.mdr-folder-tree .mdr-tree-empty { padding: 4px 8px 4px 31px; color: var(--mdr-muted); font-size: 12px; }
 .mdr-folder-tree .mdr-tree-error {
   padding: 8px 10px;
   color: var(--mdr-muted);

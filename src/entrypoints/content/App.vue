@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import type { Preferences } from '~/shared/defaults'
 import { createRenderer } from './lib/md'
 import { renderMermaidBlocks } from './lib/mermaid'
@@ -22,6 +22,10 @@ setupTheme(() => props.prefs)
 const sideW = computed(() => (sideCollapsed.value ? '0px' : `${sideWidth.value}px`))
 const centered = computed(() => props.prefs.centered)
 const kind = computed(() => props.kind)
+
+watch([sideCollapsed, sideWidth], ([collapsed, width]) => {
+  void browser.storage.local.set({ preferences: { ...props.prefs, sideCollapsed: collapsed, sideWidth: width } })
+})
 
 async function doRender(src: string) {
   const res = render(src)
