@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, onUnmounted, ref, watch } from 'vue'
 
 const props = defineProps<{
   headings: { level: number; text: string; slug: string }[]
@@ -20,7 +20,9 @@ function jump(slug: string) {
 
 let observer: IntersectionObserver | undefined
 
-onMounted(() => {
+watch(() => props.headings, () => {
+  observer?.disconnect()
+  activeSlug.value = props.headings[0]?.slug ?? ''
   observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
@@ -30,7 +32,7 @@ onMounted(() => {
     { rootMargin: '0px 0px -80% 0px' },
   )
   document.querySelectorAll('.mdr-content :is(h1,h2,h3,h4,h5,h6)').forEach((el) => observer!.observe(el))
-})
+}, { immediate: true, flush: 'post' })
 onUnmounted(() => observer?.disconnect())
 </script>
 
@@ -41,6 +43,7 @@ onUnmounted(() => observer?.disconnect())
       <li
         v-for="h in visible"
         :key="h.slug + h.level"
+        :aria-current="activeSlug === h.slug ? 'location' : undefined"
         :class="['leaf', `level-${h.level}`, { active: activeSlug === h.slug }]"
         :style="{ paddingLeft: `${(h.level - 1) * 14}px` }"
         @click="jump(h.slug)"

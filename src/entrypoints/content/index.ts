@@ -7,6 +7,7 @@ import './style/themes/lightmind.css'
 import './style/themes/bloom-ink.css'
 import './style/themes/maple.css'
 import 'katex/dist/katex.min.css'
+import '~/shared/global-themes.css'
 
 const MD_CONTENT_TYPES = ['text/plain', 'text/markdown', 'text/x-markdown', 'text/md', 'text/mkd', 'text/mdx']
 

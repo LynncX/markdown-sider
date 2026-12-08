@@ -5,6 +5,7 @@ import { filterMarkdown, type TreeNode } from '../lib/types'
 
 defineOptions({ name: 'TreeRow' })
 const props = defineProps<{ node: TreeNode; filter?: string }>()
+const current = computed(() => !props.node.isDir && new URL(props.node.path, location.href).href === location.href.split("#")[0])
 
 const matches = computed(() => {
   const q = props.filter?.trim().toLowerCase()
@@ -47,7 +48,7 @@ function nodeDirUrl(path: string): string {
       </span>
       <span class="mdr-tree-name">{{ props.node.name }}</span>
     </span>
-    <span v-else class="mdr-tree-row file" :title="props.node.name" @click="open(props.node)">
+    <span v-else class="mdr-tree-row file" :aria-current="current ? 'page' : undefined" :title="props.node.name" @click="open(props.node)">
       <span class="mdr-tree-icon md-badge" aria-hidden="true">
         <svg viewBox="0 0 16 16" width="15" height="15">
           <rect x="0.8" y="2.5" width="14.4" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4" />

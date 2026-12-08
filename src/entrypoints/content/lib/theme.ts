@@ -6,8 +6,9 @@ export function setupTheme(getPrefs: () => Preferences) {
     const prefs = getPrefs()
     const mode = prefs.pageTheme === 'auto' ? (media.matches ? 'dark' : 'light') : prefs.pageTheme
     const html = document.documentElement
+    html.dataset.mdrGlobalTheme = prefs.globalTheme
     html.dataset.mdrTheme = mode
-    html.dataset.mdrStyle = prefs.pageStyle
+    html.dataset.mdrStyle = prefs.globalTheme === 'classic' ? prefs.pageStyle : 'default'
     html.dataset.mdrCodeBlockTheme = mode === 'dark' ? prefs.codeBlockNightTheme : prefs.codeBlockDayTheme
     html.style.fontSize = TEXT_SIZE_MAP[prefs.textSize] ?? '16px'
   }

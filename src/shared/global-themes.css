@@ -1,0 +1,273 @@
+/* Shared reader and popup theme tokens; Classic falls back to existing styles. */
+:is(html:root, .mdr-settings):is([data-mdr-global-theme='registration'], [data-mdr-global-theme='blueprint'], [data-mdr-global-theme='specimen']) {
+  color-scheme: light;
+  --mdr-pre-bg: var(--mdr-code-bg);
+  --mdr-quote: var(--mdr-fg);
+}
+:is(html:root, .mdr-settings):is([data-mdr-global-theme='registration'], [data-mdr-global-theme='blueprint'], [data-mdr-global-theme='specimen'])[data-mdr-theme='dark'] { color-scheme: dark; }
+
+:is(html:root, .mdr-settings)[data-mdr-global-theme='registration'] {
+  --mdr-bg: #f7f2e8;
+  --mdr-fg: #211c19;
+  --mdr-muted: #635248;
+  --mdr-border: #ad9786;
+  --mdr-accent: #8b2b12;
+  --mdr-code-bg: #eedfcf;
+  --theme-stock: #f1d9c8;
+  --theme-ink: #ac3717;
+  --theme-on-ink: #fff6ed;
+  --theme-hover: #e7c4ab;
+  --theme-trim: repeating-linear-gradient(128deg, transparent 0 5px, var(--theme-ink) 5px 9px) left / 104px 100% no-repeat;
+  --theme-cut: polygon(0 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%);
+}
+
+:is(html:root, .mdr-settings)[data-mdr-global-theme='registration'][data-mdr-theme='dark'] {
+  --mdr-bg: #231b16;
+  --mdr-fg: #f6e9d9;
+  --mdr-muted: #d4b6a1;
+  --mdr-border: #947460;
+  --mdr-accent: #ffab8b;
+  --mdr-code-bg: #35251c;
+  --theme-stock: #302019;
+  --theme-ink: #e97854;
+  --theme-on-ink: #2a100a;
+  --theme-hover: #4a2d20;
+}
+
+:is(html:root, .mdr-settings)[data-mdr-global-theme='blueprint'] {
+  --mdr-bg: #edf3ff;
+  --mdr-fg: #16284f;
+  --mdr-muted: #41567b;
+  --mdr-border: #8ca0c7;
+  --mdr-accent: #244e99;
+  --mdr-code-bg: #dfebfc;
+  --theme-stock: #d7e4fa;
+  --theme-ink: #3564ad;
+  --theme-on-ink: #f9fbff;
+  --theme-hover: #c9dafa;
+}
+
+:is(html:root, .mdr-settings)[data-mdr-global-theme='blueprint'][data-mdr-theme='dark'] {
+  --mdr-bg: #101d42;
+  --mdr-fg: #f0f5ff;
+  --mdr-muted: #b9c9ed;
+  --mdr-border: #556d9f;
+  --mdr-accent: #bbcaff;
+  --mdr-code-bg: #1b2e59;
+  --theme-stock: #182a55;
+  --theme-ink: #91b8ff;
+  --theme-on-ink: #12224a;
+  --theme-hover: #273f71;
+}
+
+:is(html:root, .mdr-settings)[data-mdr-global-theme='specimen'] {
+  --mdr-bg: #e6ecf9;
+  --mdr-fg: #282047;
+  --mdr-muted: #5c5076;
+  --mdr-border: #a394b7;
+  --mdr-accent: #523278;
+  --mdr-code-bg: #d8d8f0;
+  --theme-stock: #ddd2eb;
+  --theme-ink: #634597;
+  --theme-on-ink: #fff5ff;
+  --theme-hover: #cec0df;
+}
+
+:is(html:root, .mdr-settings)[data-mdr-global-theme='specimen'][data-mdr-theme='dark'] {
+  --mdr-bg: #211a34;
+  --mdr-fg: #f3ebff;
+  --mdr-muted: #cdbde1;
+  --mdr-border: #786595;
+  --mdr-accent: #d8b9ff;
+  --mdr-code-bg: #322645;
+  --theme-stock: #30233f;
+  --theme-ink: #bf9be7;
+  --theme-on-ink: #28193d;
+  --theme-hover: #453358;
+}
+
+html:is([data-mdr-global-theme='registration'], [data-mdr-global-theme='blueprint'], [data-mdr-global-theme='specimen']) {
+  background: var(--mdr-bg);
+}
+html:is([data-mdr-global-theme='registration'], [data-mdr-global-theme='blueprint'], [data-mdr-global-theme='specimen']) .mdr-side {
+  background: var(--theme-stock);
+  box-shadow: none;
+}
+html:is([data-mdr-global-theme='registration'], [data-mdr-global-theme='blueprint'], [data-mdr-global-theme='specimen']) .mdr-side__tabs {
+  box-shadow: inset 0 4px var(--theme-ink);
+  padding-block: 12px 9px;
+}
+html:is([data-mdr-global-theme='registration'], [data-mdr-global-theme='blueprint'], [data-mdr-global-theme='specimen']) .mdr-side__seg {
+  background: transparent;
+}
+html:is([data-mdr-global-theme='registration'], [data-mdr-global-theme='blueprint'], [data-mdr-global-theme='specimen']) :is(.mdr-side__seg button, .mdr-icon-btn, .mdr-side__search input, .mdr-side-expand) {
+  border-radius: 0;
+}
+html:is([data-mdr-global-theme='registration'], [data-mdr-global-theme='blueprint'], [data-mdr-global-theme='specimen']) .mdr-side__seg button {
+  min-height: 32px;
+}
+html:is([data-mdr-global-theme='registration'], [data-mdr-global-theme='blueprint'], [data-mdr-global-theme='specimen']) .mdr-side__seg button.active {
+  color: var(--theme-on-ink);
+  box-shadow: none;
+}
+html:is([data-mdr-global-theme='registration'], [data-mdr-global-theme='blueprint'], [data-mdr-global-theme='specimen']) .mdr-side__content {
+  padding: 10px 8px;
+  font-size: .875rem;
+}
+html:is([data-mdr-global-theme='registration'], [data-mdr-global-theme='blueprint'], [data-mdr-global-theme='specimen']) :is(.mdr-outline .leaf, .mdr-tree-row) {
+  border-radius: 0;
+  padding-block: 7px;
+}
+html:is([data-mdr-global-theme='registration'], [data-mdr-global-theme='blueprint'], [data-mdr-global-theme='specimen']) .mdr-outline .leaf::before {
+  content: var(--theme-index, '◇');
+  padding-inline: 7px;
+}
+html:is([data-mdr-global-theme='registration'], [data-mdr-global-theme='blueprint'], [data-mdr-global-theme='specimen']) :is(.mdr-outline .leaf, .mdr-tree-row):hover {
+  background: var(--theme-hover);
+}
+html:is([data-mdr-global-theme='registration'], [data-mdr-global-theme='blueprint'], [data-mdr-global-theme='specimen']) :is(.mdr-outline .leaf.active, .mdr-tree-row[aria-current='page']) {
+  background: var(--mdr-accent);
+  color: var(--theme-on-ink);
+  clip-path: var(--theme-cut, none);
+  font-weight: 700;
+}
+html:is([data-mdr-global-theme='registration'], [data-mdr-global-theme='blueprint'], [data-mdr-global-theme='specimen']) .mdr-outline .leaf.active::before { content: var(--theme-index-current, '◆'); }
+html:is([data-mdr-global-theme='registration'], [data-mdr-global-theme='blueprint'], [data-mdr-global-theme='specimen']) .mdr-tree-row[aria-current='page'] .mdr-tree-icon { color: inherit; }
+
+html:is([data-mdr-global-theme='registration'], [data-mdr-global-theme='blueprint'], [data-mdr-global-theme='specimen']) .mdr-centered .mdr-content {
+  max-width: 46rem;
+  margin-inline: auto;
+}
+html:is([data-mdr-global-theme='registration'], [data-mdr-global-theme='blueprint'], [data-mdr-global-theme='specimen'])[data-mdr-theme] .mdr-content {
+  --fgColor-default: var(--mdr-fg);
+  --fgColor-muted: var(--mdr-muted);
+  --fgColor-accent: var(--mdr-accent);
+  --bgColor-default: var(--mdr-bg);
+  --bgColor-muted: var(--mdr-code-bg);
+  --borderColor-default: var(--mdr-border);
+  --borderColor-muted: var(--mdr-border);
+  line-height: 1.75;
+}
+html:is([data-mdr-global-theme='registration'], [data-mdr-global-theme='blueprint'], [data-mdr-global-theme='specimen']) .mdr-content h1 {
+  font-size: clamp(1.8rem, 5vw, 3.5rem);
+  font-weight: 850;
+  line-height: 1.12;
+  letter-spacing: -.045em;
+  border: 0;
+  overflow-wrap: anywhere;
+}
+html:is([data-mdr-global-theme='registration'], [data-mdr-global-theme='blueprint'], [data-mdr-global-theme='specimen']) .mdr-content > h1:first-child {
+  margin-top: 0;
+}
+html:is([data-mdr-global-theme='registration'], [data-mdr-global-theme='blueprint'], [data-mdr-global-theme='specimen']) .mdr-content > h1:first-child::before {
+  content: '';
+  display: block;
+  height: 18px;
+  margin-bottom: .55em;
+  border-block: 1px solid var(--mdr-border);
+  background: var(--theme-trim);
+}
+html:is([data-mdr-global-theme='registration'], [data-mdr-global-theme='blueprint'], [data-mdr-global-theme='specimen']) .mdr-content h2 {
+  border-bottom: 0;
+  border-top: 1px solid var(--mdr-border);
+  padding-top: .6em;
+}
+html:is([data-mdr-global-theme='registration'], [data-mdr-global-theme='blueprint'], [data-mdr-global-theme='specimen']) .mdr-content blockquote {
+  background: var(--mdr-code-bg);
+  color: var(--mdr-quote);
+  padding-block: .7em;
+  border-left: 3px solid var(--theme-ink);
+}
+html:is([data-mdr-global-theme='registration'], [data-mdr-global-theme='blueprint'], [data-mdr-global-theme='specimen']) .mdr-content :is(code, .mdr-code-block) { border-radius: 0; }
+
+body:has(.mdr-settings:is([data-mdr-global-theme='registration'], [data-mdr-global-theme='blueprint'], [data-mdr-global-theme='specimen'])) {
+  margin: 0;
+}
+.mdr-settings:is([data-mdr-global-theme='registration'], [data-mdr-global-theme='blueprint'], [data-mdr-global-theme='specimen']) {
+  box-sizing: border-box;
+  max-width: 100vw;
+  color: var(--mdr-fg);
+  background: var(--theme-stock);
+  border-top: 4px solid var(--theme-ink);
+  accent-color: var(--mdr-accent);
+  gap: 0;
+  padding: 12px;
+}
+.mdr-settings:is([data-mdr-global-theme='registration'], [data-mdr-global-theme='blueprint'], [data-mdr-global-theme='specimen']) :is(label, h1) { font-weight: 650; }
+.mdr-settings:is([data-mdr-global-theme='registration'], [data-mdr-global-theme='blueprint'], [data-mdr-global-theme='specimen']) h1 {
+  margin: 0;
+  font-size: 16px;
+}
+.mdr-settings:is([data-mdr-global-theme='registration'], [data-mdr-global-theme='blueprint'], [data-mdr-global-theme='specimen']) > div:first-child { margin-bottom: 6px; }
+.mdr-settings:is([data-mdr-global-theme='registration'], [data-mdr-global-theme='blueprint'], [data-mdr-global-theme='specimen']) label {
+  min-height: 38px;
+  border-bottom: 1px solid var(--mdr-border);
+  gap: 8px;
+}
+.mdr-settings:is([data-mdr-global-theme='registration'], [data-mdr-global-theme='blueprint'], [data-mdr-global-theme='specimen']) select {
+  color: var(--mdr-fg);
+  background: var(--mdr-bg);
+  border: 1px solid var(--mdr-border);
+  padding: 2px 4px;
+}
+.mdr-settings:is([data-mdr-global-theme='registration'], [data-mdr-global-theme='blueprint'], [data-mdr-global-theme='specimen']) select:disabled { opacity: .65; }
+.mdr-settings:is([data-mdr-global-theme='registration'], [data-mdr-global-theme='blueprint'], [data-mdr-global-theme='specimen']) p {
+  color: var(--mdr-muted);
+  font-size: 12px;
+  margin: 8px 0 0;
+}
+
+/* 蓝晒: a drafting grid, crosshair index, and dashed registration marks. */
+[data-mdr-global-theme='blueprint'] {
+  --theme-index: '+';
+  --theme-index-current: '⊕';
+  --theme-grid: color-mix(in srgb, var(--theme-ink) 32%, transparent);
+  --theme-trim: repeating-linear-gradient(90deg, transparent 0 11px, var(--theme-grid) 11px 12px),
+    repeating-linear-gradient(0deg, transparent 0 5px, var(--theme-grid) 5px 6px);
+}
+html[data-mdr-global-theme='blueprint'] .mdr-side__tabs { box-shadow: none; border-bottom-style: dashed; }
+[data-mdr-global-theme='blueprint'] .mdr-settings__hint { font-family: ui-monospace, monospace; }
+.mdr-settings[data-mdr-global-theme='blueprint'] label { border-bottom-style: dashed; }
+.mdr-settings[data-mdr-global-theme='blueprint'] select { border-style: dashed; }
+html[data-mdr-global-theme='blueprint'] .mdr-outline .leaf::before { font-family: ui-monospace, monospace; }
+html[data-mdr-global-theme='blueprint'] .mdr-outline .leaf:not(.active) { border-bottom: 1px dotted var(--mdr-border); }
+html[data-mdr-global-theme='blueprint'] :is(.mdr-outline .leaf.active, .mdr-tree-row[aria-current='page']) {
+  outline: 1px dashed var(--theme-on-ink);
+  outline-offset: -4px;
+}
+html[data-mdr-global-theme='blueprint'] .mdr-content h1 {
+  font-family: ui-monospace, 'Noto Sans Mono CJK SC', monospace;
+  font-weight: 700;
+}
+html[data-mdr-global-theme='blueprint'] .mdr-content h2 { border-top-style: dashed; }
+
+/* 变奏: the repeated note heads in the prototype become circles and arcs. */
+[data-mdr-global-theme='specimen'] {
+  --theme-index: '◌';
+  --theme-index-current: '●';
+  --theme-trim: linear-gradient(var(--theme-ink), var(--theme-ink)) left / 122px 100% no-repeat;
+}
+.mdr-settings[data-mdr-global-theme='specimen'] :is(h1, select) { font-family: Georgia, 'Noto Serif CJK SC', serif; }
+.mdr-settings[data-mdr-global-theme='specimen'] select { border-radius: 1em; padding-inline: 8px; }
+html[data-mdr-global-theme='specimen'] :is(.mdr-side__seg button, .mdr-outline .leaf, .mdr-tree-row) {
+  border-radius: 1.5em;
+}
+html[data-mdr-global-theme='specimen'] .mdr-side__tabs {
+  box-shadow: none;
+  border-bottom-style: double;
+  border-bottom-width: 3px;
+}
+html[data-mdr-global-theme='specimen'] .mdr-content :is(h1, h2, blockquote) {
+  font-family: Georgia, 'Noto Serif CJK SC', 'Songti SC', SimSun, serif;
+  font-weight: 500;
+}
+html[data-mdr-global-theme='specimen'] .mdr-content blockquote {
+  background: transparent;
+  border: 1px solid var(--mdr-border);
+  border-radius: 0 1.8em 1.8em 0;
+}
+html[data-mdr-global-theme='specimen'] .mdr-content > h1:first-child::before {
+  mask: linear-gradient(#000, #000) top / 100% 1px no-repeat,
+    linear-gradient(#000, #000) bottom / 100% 1px no-repeat,
+    url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22122%22%20height%3D%2218%22%3E%3Cellipse%20cx%3D%2210%22%20cy%3D%229%22%20rx%3D%224%22%20ry%3D%228%22%20transform%3D%22rotate(-57%2010%209)%22%2F%3E%3Cellipse%20cx%3D%2227%22%20cy%3D%229%22%20rx%3D%224%22%20ry%3D%228%22%20transform%3D%22rotate(-38%2027%209)%22%2F%3E%3Cellipse%20cx%3D%2244%22%20cy%3D%229%22%20rx%3D%224%22%20ry%3D%228%22%20transform%3D%22rotate(-19%2044%209)%22%2F%3E%3Cellipse%20cx%3D%2261%22%20cy%3D%229%22%20rx%3D%224%22%20ry%3D%228%22%20transform%3D%22rotate(0%2061%209)%22%2F%3E%3Cellipse%20cx%3D%2278%22%20cy%3D%229%22%20rx%3D%224%22%20ry%3D%228%22%20transform%3D%22rotate(19%2078%209)%22%2F%3E%3Cellipse%20cx%3D%2295%22%20cy%3D%229%22%20rx%3D%224%22%20ry%3D%228%22%20transform%3D%22rotate(38%2095%209)%22%2F%3E%3Cellipse%20cx%3D%22112%22%20cy%3D%229%22%20rx%3D%224%22%20ry%3D%228%22%20transform%3D%22rotate(57%20112%209)%22%2F%3E%3C%2Fsvg%3E') left center / 122px 18px no-repeat;
+}

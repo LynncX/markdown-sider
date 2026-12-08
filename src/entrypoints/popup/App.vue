@@ -4,6 +4,7 @@ import { defaultPreferences, type Preferences } from '~/shared/defaults'
 
 const prefs = ref<Preferences>(defaultPreferences)
 const enabled = ref(true)
+const systemMode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 
 onMounted(async () => {
   const { preferences } = await browser.storage.local.get('preferences')
@@ -18,7 +19,7 @@ async function save(patch: Partial<Preferences>) {
 </script>
 
 <template>
-  <div class="p-3 w-64 flex flex-col gap-2 text-sm">
+  <div class="mdr-settings p-3 w-64 flex flex-col gap-2 text-sm" :data-mdr-global-theme="prefs.globalTheme" :data-mdr-theme="prefs.pageTheme === 'auto' ? systemMode : prefs.pageTheme">
     <div class="flex items-center gap-2">
       <img src="/icon/48.png" width="24" height="24" alt="" />
       <h1 class="font-bold">Markdown Sider</h1>
@@ -28,7 +29,16 @@ async function save(patch: Partial<Preferences>) {
       <input v-model="enabled" type="checkbox" @change="save({ enable: enabled })" />
     </label>
     <label class="flex items-center justify-between">
-      <span>Theme</span>
+      <span>Global theme</span>
+      <select :value="prefs.globalTheme" @change="save({ globalTheme: ($event.target as HTMLSelectElement).value })">
+        <option value="classic">Classic</option>
+        <option value="registration">套印</option>
+        <option value="blueprint">蓝晒</option>
+        <option value="specimen">变奏</option>
+      </select>
+    </label>
+    <label class="flex items-center justify-between">
+      <span>Color mode</span>
       <select :value="prefs.pageTheme" @change="save({ pageTheme: ($event.target as HTMLSelectElement).value })">
         <option value="auto">Auto</option>
         <option value="light">Light</option>
@@ -36,8 +46,8 @@ async function save(patch: Partial<Preferences>) {
       </select>
     </label>
     <label class="flex items-center justify-between">
-      <span>Style</span>
-      <select :value="prefs.pageStyle" @change="save({ pageStyle: ($event.target as HTMLSelectElement).value })">
+      <span>Markdown style</span>
+      <select :disabled="prefs.globalTheme !== 'classic'" :value="prefs.pageStyle" @change="save({ pageStyle: ($event.target as HTMLSelectElement).value })">
         <option value="default">Default</option>
         <option value="github">GitHub</option>
         <option value="lightmind">LightMind</option>
@@ -59,6 +69,7 @@ async function save(patch: Partial<Preferences>) {
         @change="save({ sideCollapsed: ($event.target as HTMLInputElement).checked })"
       />
     </label>
+    <p v-if="prefs.globalTheme !== 'classic'" class="mdr-settings__hint">Switch to Classic to use your saved Markdown style.</p>
     <p class="text-xs text-gray-4">Reload markdown pages after changing settings.</p>
   </div>
 </template>

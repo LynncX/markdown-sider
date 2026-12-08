@@ -23,8 +23,9 @@ const sideW = computed(() => (sideCollapsed.value ? '0px' : `${sideWidth.value}p
 const centered = computed(() => props.prefs.centered)
 const kind = computed(() => props.kind)
 
-watch([sideCollapsed, sideWidth], ([collapsed, width]) => {
-  void browser.storage.local.set({ preferences: { ...props.prefs, sideCollapsed: collapsed, sideWidth: width } })
+watch([sideCollapsed, sideWidth], async ([collapsed, width]) => {
+  const { preferences } = await browser.storage.local.get('preferences')
+  void browser.storage.local.set({ preferences: { ...props.prefs, ...preferences, sideCollapsed: collapsed, sideWidth: width } })
 })
 
 async function doRender(src: string) {

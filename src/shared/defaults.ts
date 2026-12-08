@@ -15,6 +15,7 @@ export const defaultPreferences = {
   enableCustomCSS: false,
   customCSS: '',
   pageTheme: 'auto', // 'auto' | 'light' | 'dark'
+  globalTheme: 'classic', // 'classic' | 'registration' | 'blueprint' | 'specimen'
   pageStyle: 'default', // 'default' | 'github' | 'lightmind' | 'bloom-ink' | 'maple'
   codeBlockDayTheme: 'github',
   codeBlockNightTheme: 'github-dark',
